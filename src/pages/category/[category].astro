@@ -4,7 +4,7 @@ import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('blog');
+  const allPosts = (await getCollection('blog')).filter((p) => p.data.lang !== 'en');
   const categories = [...new Set(allPosts.map((post) => post.data.category))];
 
   return categories.map((category) => ({
@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 }
 
 const { category, posts } = Astro.props;
-const allCategories = [...new Set((await getCollection('blog')).map((p) => p.data.category))];
+const allCategories = [...new Set((await getCollection('blog')).filter((p) => p.data.lang !== 'en').map((p) => p.data.category))];
 ---
 
 <BaseLayout title={`${category} | ניר בוסקו`} description={`פוסטים בקטגוריה: ${category}`}>

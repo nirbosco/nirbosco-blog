@@ -7,11 +7,18 @@ export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map((post) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, posts } = Astro.props;
+const lang = post.data.lang;
+const counterpart = lang === 'en'
+  ? posts.find((p) => p.slug === post.data.translationOf)
+  : posts.find((p) => p.data.translationOf === post.slug);
+const altLink = counterpart
+  ? { href: `/blog/${counterpart.slug}/`, label: lang === 'en' ? 'לקריאה בעברית' : 'Read in English', lang: counterpart.data.lang }
+  : undefined;
 const { Content } = await post.render();
 const isArticle = post.data.layout === 'article';
 ---
@@ -24,6 +31,8 @@ const isArticle = post.data.layout === 'article';
     description={post.data.description}
     image={post.data.image}
     authorBio={post.data.authorBio}
+    lang={lang}
+    altLink={altLink}
   >
     <Content />
   </ArticleLayout>

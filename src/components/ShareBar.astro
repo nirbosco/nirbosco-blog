@@ -3,9 +3,11 @@ interface Props {
   title: string;
   url: string;
   description?: string;
+  lang?: 'he' | 'en';
 }
 
-const { title, url, description = '' } = Astro.props;
+const { title, url, description = '', lang = 'he' } = Astro.props;
+const en = lang === 'en';
 
 const encodedTitle = encodeURIComponent(title);
 const encodedUrl = encodeURIComponent(url);
@@ -15,35 +17,35 @@ const shareLinks = [
   {
     name: 'WhatsApp',
     href: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
-    label: 'שתפו בוואטסאפ',
+    label: en ? 'Share on WhatsApp' : 'שתפו בוואטסאפ',
     brandColor: '#25D366',
     icon: 'whatsapp',
   },
   {
     name: 'Twitter',
     href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
-    label: 'שתפו בטוויטר',
+    label: en ? 'Share on X' : 'שתפו בטוויטר',
     brandColor: '#1DA1F2',
     icon: 'twitter',
   },
   {
     name: 'LinkedIn',
     href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    label: 'שתפו בלינקדאין',
+    label: en ? 'Share on LinkedIn' : 'שתפו בלינקדאין',
     brandColor: '#0A66C2',
     icon: 'linkedin',
   },
   {
     name: 'Facebook',
     href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    label: 'שתפו בפייסבוק',
+    label: en ? 'Share on Facebook' : 'שתפו בפייסבוק',
     brandColor: '#1877F2',
     icon: 'facebook',
   },
   {
     name: 'Email',
     href: `mailto:?subject=${encodedTitle}&body=${encodedDescription}%0A%0A${encodedUrl}`,
-    label: 'שלחו במייל',
+    label: en ? 'Send by email' : 'שלחו במייל',
     brandColor: 'var(--color-accent)',
     icon: 'email',
   },
@@ -53,7 +55,7 @@ const shareLinks = [
 <div class="share-bar">
   <div class="share-divider"></div>
   <div class="share-content">
-    <span class="share-label">שתפו</span>
+    <span class="share-label">{en ? 'Share' : 'שתפו'}</span>
     <div class="share-buttons">
       {shareLinks.map((link) => (
         <a
@@ -95,8 +97,8 @@ const shareLinks = [
       <button
         class="share-btn"
         id="copy-link-btn"
-        aria-label="העתיקו קישור"
-        title="העתיקו קישור"
+        aria-label={en ? 'Copy link' : 'העתיקו קישור'}
+        title={en ? 'Copy link' : 'העתיקו קישור'}
         data-url={url}
         data-brand="var(--color-accent)"
       >

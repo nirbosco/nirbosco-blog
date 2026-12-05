@@ -11,6 +11,8 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     layout: z.enum(['post', 'article']).default('post'),
     authorBio: z.string().optional(),
+    lang: z.enum(['he', 'en']).default('he'),
+    translationOf: z.string().optional(),
   }),
 });
 

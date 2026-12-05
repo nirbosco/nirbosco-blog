@@ -6,6 +6,7 @@ interface Props {
   type?: 'website' | 'article';
   datePublished?: Date;
   category?: string;
+  lang?: 'he' | 'en';
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   type = 'website',
   datePublished,
   category,
+  lang = 'he',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -41,7 +43,7 @@ const websiteSchema = {
 const articleSchema = type === 'article' && datePublished ? {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: title.replace(' | ניר בוסקו', ''),
+  headline: title.replace(' | ניר בוסקו', '').replace(' | Nir Bosco', ''),
   description: description,
   image: ogImage,
   datePublished: datePublished.toISOString(),
@@ -60,7 +62,7 @@ const articleSchema = type === 'article' && datePublished ? {
     '@type': 'WebPage',
     '@id': canonicalURL.toString(),
   },
-  inLanguage: 'he',
+  inLanguage: lang,
   ...(category && { articleSection: category }),
 } : null;
 
@@ -122,7 +124,7 @@ import '../styles/global.css';
 ---
 
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang={lang} dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
