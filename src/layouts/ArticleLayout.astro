@@ -184,7 +184,7 @@ const formattedDate = new Date(date).toLocaleDateString('he-IL', {
   .article-content :global(ol > li) {
     counter-increment: article-counter;
     position: relative;
-    padding: 1.5rem 2rem 1.5rem 4.25rem;
+    padding: 1.5rem 4.25rem 1.5rem 2rem;
     margin: 1rem 0;
     background: var(--color-bg-card);
     border-radius: 1rem;
@@ -195,7 +195,7 @@ const formattedDate = new Date(date).toLocaleDateString('he-IL', {
     content: counter(article-counter);
     position: absolute;
     top: 1.5rem;
-    left: 1.5rem;
+    right: 1.5rem;
     width: 2rem;
     height: 2rem;
     background: var(--color-accent);
